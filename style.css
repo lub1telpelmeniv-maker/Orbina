@@ -11,22 +11,30 @@ body { background: radial-gradient(circle at top, #171236, var(--bg)); color: va
 .auth-gate { position: fixed; inset: 0; background: rgba(7,7,17,0.96); z-index: 99; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .auth-card { background: var(--panel); border: 1px solid var(--neon); box-shadow: 0 0 25px rgba(157,78,221,0.4); border-radius: 18px; padding: 24px; width: 100%; max-width: 340px; text-align: center; display: flex; flex-direction: column; gap: 12px; }
 .auth-card input { background: #090916; border: 1px solid var(--cyan); color: #fff; padding: 12px; border-radius: 10px; text-align: center; font-size: 16px; outline: none; }
-.auth-card button { background: linear-gradient(90deg, var(--neon), #5a189a); color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 15px; }
-.auth-card a { color: var(--cyan); font-size: 13px; text-decoration: none; margin-top: 4px; }
-
-
+.auth-card button { background: linear-gradient(90deg, var(--neon), #5a189a); color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: bold; }
+.auth-card a { color: var(--cyan); font-size: 13px; text-decoration: none; }
 .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid rgba(0,245,212,0.2); }
-.logo { font-weight: 800; letter-spacing: 1px; color: var(--cyan); text-shadow: 0 0 10px rgba(0,245,212,0.5); }
+.logo { font-weight: 800; color: var(--cyan); text-shadow: 0 0 10px rgba(0,245,212,0.5); }
 .btn-export { background: var(--cyan); color: #05050a; border: none; padding: 6px 14px; border-radius: 20px; font-weight: 700; }
-.stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; gap: 8px; }
-canvas { background: #000; border: 1px solid rgba(157,78,221,0.5); border-radius: 12px; max-height: 46dvh; aspect-ratio: 9/16; box-shadow: 0 0 20px rgba(157,78,221,0.25); }
-.player-controls { display: flex; gap: 14px; align-items: center; font-size: 13px; }
-.player-controls button { background: var(--panel); color: var(--cyan); border: 1px solid var(--cyan); padding: 6px 16px; border-radius: 16px; }
+.page { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.page-pad { padding: 14px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; gap: 6px; }
+canvas { background: #000; border: 1px solid rgba(157,78,221,0.5); border-radius: 12px; max-height: 44dvh; aspect-ratio: 9/16; }
+.player-controls { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+.player-controls button { background: var(--panel); color: var(--cyan); border: 1px solid var(--cyan); padding: 6px 14px; border-radius: 16px; }
 .timeline-box { background: var(--panel); padding: 10px; border-top: 1px solid rgba(157,78,221,0.3); }
-.timeline-track { display: flex; gap: 8px; overflow-x: auto; min-height: 54px; padding-bottom: 6px; }
-.clip-item { min-width: 68px; height: 48px; border-radius: 8px; border: 2px solid #333; background: #1d1d3b; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+.timeline-track { display: flex; gap: 8px; overflow-x: auto; min-height: 52px; padding-bottom: 4px; }
+.clip-item { min-width: 68px; height: 46px; border-radius: 8px; border: 2px solid #333; background: #1d1d3b; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
 .clip-item.active { border-color: var(--cyan); box-shadow: 0 0 10px rgba(0,245,212,0.4); }
 .clip-settings { font-size: 12px; color: #b8c0ff; margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.bottom-tools { display: flex; justify-content: space-around; padding: 10px; background: #090916; border-top: 1px solid rgba(0,245,212,0.2); }
-.tool-btn { background: var(--panel); color: var(--text); border: 1px solid rgba(157,78,221,0.4); padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; }
-.drawer { position: fixed; bottom: 60px; left: 0; right: 0; background: #13132b; border-top: 2px solid var(--cyan); padding: 14px; max-height: 45dvh; overflow-y: auto; z-index: 50; border-radius: 16px 16px 0 0; }
+.bottom-tools { display: flex; justify-content: space-around; padding: 8px; background: #090916; border-top: 1px solid rgba(0,245,212,0.2); gap: 6px; }
+.tool-btn { background: var(--panel); color: var(--text); border: 1px solid rgba(157,78,221,0.4); padding: 9px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; flex: 1; text-align: center; }
+.nav-btn.active { border-color: var(--cyan); background: #1c1c3d; color: var(--cyan); }
+.chat-wrap { flex: 1; display: flex; flex-direction: column; padding: 10px; gap: 8px; overflow: hidden; }
+.chat-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+.msg { padding: 10px 12px; border-radius: 14px; font-size: 13px; line-height: 1.4; max-width: 85%; }
+.msg.user { background: linear-gradient(135deg, #5a189a, #3c096c); align-self: flex-end; border-bottom-right-radius: 4px; }
+.msg.ai { background: #161632; border: 1px solid rgba(0,245,212,0.3); align-self: flex-start; border-bottom-left-radius: 4px; }
+.chat-input-row { display: flex; gap: 8px; }
+.chat-input-row input { flex: 1; background: #090916; border: 1px solid var(--cyan); color: #fff; padding: 10px; border-radius: 12px; outline: none; }
+.chat-input-row button { background: var(--cyan); color: #05050a; border: none; padding: 0 16px; border-radius: 12px; font-weight: bold; }
