@@ -1,12 +1,21 @@
+window.openPage = (name, btn) => {
+  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+  document.getElementById("page-" + name).classList.remove("hidden");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  if (name === "effects") renderEffectsPage();
+  if (name === "search") renderSearchPage();
+};
+
 const EFFECTS_LIST = new Array(
-  { id: "none", name: "❌ Без ефекту" },
-  { id: "zoomIn", name: "🔍 Плавний Zoom In" },
-  { id: "zoomOut", name: "🔭 Різкий Zoom Out" },
-  { id: "shake", name: "💥 Тряска (Beat Shake)" },
-  { id: "flash", name: "⚡ Білий спалах (Flash)" },
-  { id: "neon", name: "🌌 Неоновий космос" },
-  { id: "bw", name: "🎬 Кіно Ч/Б + Контраст" },
-  { id: "glitch", name: "👾 Глітч-зсув (Glitch)" }
+  { id: "none", name: "❌ Без ефекту", desc: "Чистий оригінальний кадр" },
+  { id: "zoomIn", name: "🔍 Плавний Zoom In", desc: "Наближення камери для напруги" },
+  { id: "zoomOut", name: "🔭 Різкий Zoom Out", desc: "Віддалення під потужний дроп" },
+  { id: "shake", name: "💥 Beat Shake (Тряска)", desc: "Ударна хвиля під баси треку" },
+  { id: "flash", name: "⚡ Білий Flash", desc: "Яскравий спалах на стику кадрів" },
+  { id: "neon", name: "🌌 Неоновий космос", desc: "Фіолетово-бірюзова неонова корекція" },
+  { id: "bw", name: "🎬 Кіно Ч/Б", desc: "Глибокий драматичний контраст" },
+  { id: "glitch", name: "👾 Глітч-зсув", desc: "Цифровий збій кольору та кадру" }
 );
 
 window.applyOrbinaEffect = (ctx, canvas, clip, p) => {
@@ -36,17 +45,18 @@ window.applyOrbinaEffect = (ctx, canvas, clip, p) => {
   }
 };
 
-document.querySelector('[data-tab="effects"]').onclick = () => {
-  const drawer = document.getElementById("toolDrawer");
+function renderEffectsPage() {
+  const box = document.getElementById("effectsContainer");
   const cur = ORBINA.clips[ORBINA.active];
-  if (!cur) return alert("Спочатку обери або додай кадр на таймлайні!");
-  drawer.classList.toggle("hidden");
-  drawer.innerHTML = `<h3>⚡ Pro-ефекти для кадру</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">` +
-    EFFECTS_LIST.map(ef => `<button class="tool-btn" style="border-color:${cur.effect===ef.id?'#00f5d4':''}" onclick="setClipEffect('${ef.id}')">${ef.name}</button>`).join("") +
-    `</div><button class="tool-btn" style="width:100%;margin-top:10px" onclick="document.getElementById('toolDrawer').classList.add('hidden')">Готово ✅</button>`;
-};
+  if (!cur) {
+    box.innerHTML = `<div class="msg ai">⚠️ Спочатку додай або обери кадр на вкладці <b>🎬 Студія</b>, щоб накласти на нього ефект!</div>`;
+    return;
+  }
+  box.innerHTML = `<h3>⚡ Pro-ефекти для кадру: <span style="color:#00f5d4">${cur.name}</span></h3>` +
+    EFFECTS_LIST.map(ef => `<div class="tool-btn" style="text-align:left;border-color:${cur.effect===ef.id?'#00f5d4':''}" onclick="setClipEffect('${ef.id}')"><b>${ef.name}</b><br><small style="color:#aaa">${ef.desc}</small></div>`).join("");
+}
 
 function setClipEffect(id) {
   const cur = ORBINA.clips[ORBINA.active];
-  if (cur) { cur.effect = id; drawClip(cur, 0.2); document.querySelector('[data-tab="effects"]').click(); }
+  if (cur) { cur.effect = id; drawClip(cur, 0.2); renderEffectsPage(); }
 }
