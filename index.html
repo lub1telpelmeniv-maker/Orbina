@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Orbina — Neo-Cosmic Editor</title>
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div id="authGate" class="auth-gate">
@@ -22,30 +22,52 @@
     <button class="btn-export" id="btnExport">Експорт ✨</button>
   </header>
 
-  <main class="stage">
-    <canvas id="previewCanvas" width="360" height="640"></canvas>
-    <div class="player-controls">
-      <button id="btnPlay">▶ Старт</button>
-      <span id="timeDisplay">0.0s / 0.0s</span>
-    </div>
-  </main>
+  <section id="page-studio" class="page active">
+    <main class="stage">
+      <canvas id="previewCanvas" width="360" height="640"></canvas>
+      <div class="player-controls">
+        <button id="btnPlay">▶ Старт</button>
+        <span id="timeDisplay">0.0s / 0.0s</span>
+        <label class="tool-btn">+ Кадр<input type="file" id="fileInput" accept="image/*,video/*" multiple hidden></label>
+      </div>
+    </main>
+    <section class="timeline-box">
+      <div class="timeline-track" id="timelineTrack"></div>
+      <div class="clip-settings" id="clipSettings">Натисни «+ Кадр», щоб почати монтаж 👇</div>
+    </section>
+  </section>
 
-  <section class="timeline-box">
-    <div class="timeline-track" id="timelineTrack"></div>
-    <div class="clip-settings" id="clipSettings">Обери або додай кадр нижче 👇</div>
+  <section id="page-effects" class="page hidden">
+    <div class="page-pad" id="effectsContainer"></div>
+  </section>
+
+  <section id="page-ai" class="page hidden">
+    <div class="chat-wrap">
+      <div class="chat-top">
+        <label class="tool-btn" style="border-color:#00f5d4">📹 Розібрати відео-приклад<input type="file" id="aiRefVid" accept="video/*" hidden></label>
+      </div>
+      <div class="chat-messages" id="aiChatBox"></div>
+      <div class="chat-input-row">
+        <input type="text" id="aiUserMsg" placeholder="Напиши ідею або спитай AI...">
+        <button id="aiSendBtn">➤</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-search" class="page hidden">
+    <div class="page-pad" id="searchContainer"></div>
   </section>
 
   <nav class="bottom-tools">
-    <label class="tool-btn">+ Кадр<input type="file" id="fileInput" accept="image/*,video/*" multiple hidden></label>
-    <button class="tool-btn" data-tab="effects">⚡ Ефекти</button>
-    <button class="tool-btn" data-tab="ai">🧠 AI-Гід</button>
+    <button class="tool-btn nav-btn active" onclick="openPage('studio', this)">🎬 Студія</button>
+    <button class="tool-btn nav-btn" onclick="openPage('effects', this)">⚡ Ефекти</button>
+    <button class="tool-btn nav-btn" onclick="openPage('ai', this)">🧠 AI-Чат</button>
+    <button class="tool-btn nav-btn" onclick="openPage('search', this)">🔎 Кадри</button>
   </nav>
 
-  <div class="drawer hidden" id="toolDrawer"></div>
-
-  <script src="auth.js?v=1"></script>
-  <script src="timeline.js?v=1"></script>
-  <script src="effects.js?v=1"></script>
-  <script src="ai.js?v=1"></script>
+  <script src="auth.js?v=2"></script>
+  <script src="timeline.js?v=2"></script>
+  <script src="effects.js?v=2"></script>
+  <script src="ai.js?v=2"></script>
 </body>
 </html>
