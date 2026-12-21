@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Orbina — Neo-Cosmic Editor</title>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <h2>🪐 ORBINA</h2>
+      <p>Введи ключ доступу для входу</p>
+      <input type="text" id="keyInput" placeholder="ORB-XXXX-XXXX">
+      <button id="btnUnlock">Активувати 🚀</button>
+      <a id="btnBuyTg" href="#" target="_blank">Купити ключ у Telegram 💎</a>
+    </div>
+  </div>
+
+  <header class="top-bar">
+    <div class="logo">🪐 ORBINA <span id="badgeTier"></span></div>
+    <button class="btn-export" id="btnExport">Експорт ✨</button>
+  </header>
+
+  <main class="stage">
+    <canvas id="previewCanvas" width="360" height="640"></canvas>
+    <div class="player-controls">
+      <button id="btnPlay">▶ Старт</button>
+      <span id="timeDisplay">0.0s / 0.0s</span>
+    </div>
+  </main>
+
+  <section class="timeline-box">
+    <div class="timeline-track" id="timelineTrack"></div>
+    <div class="clip-settings" id="clipSettings">Обери або додай кадр нижче 👇</div>
+  </section>
+
+  <nav class="bottom-tools">
+    <label class="tool-btn">+ Кадр<input type="file" id="fileInput" accept="image/*,video/*" multiple hidden></label>
+    <button class="tool-btn" data-tab="effects">⚡ Ефекти</button>
+    <button class="tool-btn" data-tab="ai">🧠 AI-Гід</button>
+  </nav>
+
+  <div class="drawer hidden" id="toolDrawer"></div>
+
+  <script src="auth.js?v=1"></script>
+  <script src="timeline.js?v=1"></script>
+  <script src="effects.js?v=1"></script>
+  <script src="ai.js?v=1"></script>
+</body>
+</html>
