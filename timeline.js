@@ -1,8 +1,24 @@
-window.ORBINA = { clips: new Array(), active: -1, playing: false, time: 0 };
+window.ORBINA = { clips: new Array(), active: -1, playing: false, time: 0, audioEl: null };
 
 const canvas = document.getElementById("previewCanvas");
 const ctx = canvas.getContext("2d");
 
+document.getElementById("extractAudioInput").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const audio = document.createElement("audio");
+  audio.src = URL.createObjectURL(file);
+  ORBINA.audioEl = audio;
+  document.getElementById("musicName").innerHTML = `🎵 <b>${file.name.slice(0, 14)}</b>`;
+  alert("✅ Звук успішно витягнуто та додано на доріжку Orbina!");
+};
+
+window.importTikTokAudio = () => {
+  const link = prompt("Встав посилання на відео/звук з TikTok (або залиш порожнім, щоб обрати скачане відео):");
+  if (!link) { document.getElementById("extractAudioInput").click(); return; }
+  window.open("https://ssstik.io", "_blank");
+  alert("💡 Скачай MP3 або відео за цим посиланням, а потім натисни «🎬 Звук з відео» — і трек миттєво стане на таймлайн!");
+};
 document.getElementById("fileInput").onchange = async (e) => {
   for (const file of e.target.files) {
     const url = URL.createObjectURL(file);
@@ -16,6 +32,7 @@ document.getElementById("fileInput").onchange = async (e) => {
   renderTimeline();
   drawFrame(0);
 };
+
 function renderTimeline() {
   const track = document.getElementById("timelineTrack");
   track.innerHTML = "";
@@ -60,13 +77,21 @@ function drawFrame(t) {
 document.getElementById("btnPlay").onclick = () => {
   ORBINA.playing = !ORBINA.playing;
   document.getElementById("btnPlay").textContent = ORBINA.playing ? "⏸ Пауза" : "▶ Старт";
+  if (ORBINA.audioEl) {
+    if (ORBINA.playing) { ORBINA.audioEl.currentTime = ORBINA.time; ORBINA.audioEl.play().catch(()=>{}); }
+    else ORBINA.audioEl.pause();
+  }
   let last = performance.now();
   function loop(now) {
     if (!ORBINA.playing) return;
     const total = ORBINA.clips.reduce((s, c) => s + c.duration, 0);
     ORBINA.time += (now - last) / 1000;
     last = now;
-    if (ORBINA.time >= total) { ORBINA.time = 0; ORBINA.playing = false; document.getElementById("btnPlay").textContent = "▶ Старт"; }
+    if (ORBINA.time >= total) {
+      ORBINA.time = 0; ORBINA.playing = false;
+      if (ORBINA.audioEl) ORBINA.audioEl.pause();
+      document.getElementById("btnPlay").textContent = "▶ Старт";
+    }
     document.getElementById("timeDisplay").textContent = `${ORBINA.time.toFixed(1)}s / ${total.toFixed(1)}s`;
     drawFrame(ORBINA.time);
     requestAnimationFrame(loop);
@@ -78,6 +103,9 @@ document.getElementById("btnExport").onclick = () => {
   const total = ORBINA.clips.reduce((s, c) => s + c.duration, 0);
   if (!total) return alert("Спочатку додай хоча б один кадр!");
   const stream = canvas.captureStream(30);
+  if (ORBINA.audioEl && ORBINA.audioEl.captureStream) {
+    ORBINA.audioEl.captureStream().getAudioTracks().forEach(t => stream.addTrack(t));
+  }
   const rec = new MediaRecorder(stream);
   const chunks = new Array();
   rec.ondataavailable = e => chunks.push(e.data);
@@ -87,7 +115,7 @@ document.getElementById("btnExport").onclick = () => {
     a.download = "Orbina_Edit.webm";
     a.click();
   };
-  ORBINA.time = 0; ORBINA.playing = true; rec.start();
+  ORBINA.time = 0; ORBINA.playing = false; rec.start();
   document.getElementById("btnPlay").click();
   setTimeout(() => rec.stop(), total * 1000 + 150);
 };
