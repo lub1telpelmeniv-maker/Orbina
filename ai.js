@@ -2,7 +2,7 @@ const AI_MEM_KEY = "orbina_ai_core";
 const AI_CHAT_KEY = "orbina_ai_chat";
 
 let aiCore = JSON.parse(localStorage.getItem(AI_MEM_KEY) || '{"facts":[],"style":"Неокосмос"}');
-let aiHistory = JSON.parse(localStorage.getItem(AI_CHAT_KEY) || '[{"role":"ai","text":"Привіт! Я Orbina AI 🧠✨ Пиши свої ідеї для едіту, скидай відео-приклад або просто поговоримо. Я запам’ятовую все важливе!"}]');
+let aiHistory = JSON.parse(localStorage.getItem(AI_CHAT_KEY) || '[{"role":"ai","text":"Привіт! Я Orbina AI 🧠✨ Натискай 📎 щоб кинути фото чи відео, або просто пиши ідею для едіту!"}]');
 
 function saveAiState(userText) {
   if (userText && userText.length > 6 && !/^(привіт|ок|дякую|так|ні|ага)$/i.test(userText.trim())) {
@@ -16,6 +16,7 @@ function saveAiState(userText) {
   localStorage.setItem(AI_MEM_KEY, JSON.stringify(aiCore));
   localStorage.setItem(AI_CHAT_KEY, JSON.stringify(aiHistory));
 }
+
 function renderChat() {
   const box = document.getElementById("aiChatBox");
   if (!box) return;
@@ -28,21 +29,20 @@ function addMsg(role, text, rawUser) {
   saveAiState(rawUser);
   renderChat();
 }
-
 function generateAiReply(q) {
   const low = q.toLowerCase();
   const clipsCount = ORBINA.clips.length;
   if (low.includes("пам'ята") || low.includes("памята") || low.includes("історі")) {
     const list = aiCore.facts.length ? aiCore.facts.map(f => "• " + f).join("<br>") : "Поки що ми тільки почали, розкажи про свій стиль!";
-    return `🧠 <b>Моя довгострокова пам'ять (зайві балачки я стиснув, щоб не вантажити телефон):</b><br>${list}<br>🎬 Зараз на таймлайні кадрів: <b>${clipsCount}</b>.`;
+    return `🧠 <b>Моя довгострокова пам'ять:</b><br>${list}<br>🎬 Кадрів на таймлайні: <b>${clipsCount}</b>.`;
   }
   if (low.includes("іде") || low.includes("едіт") || low.includes("монтаж")) {
-    return `🔥 <b>Ідея під твій стиль (${aiCore.style}):</b><br>Візьми 4–5 різких моментів по <b>0.35s</b>. На 1-й постав <i>Білий Flash</i>, далі чергуй <i>Beat Shake</i> і <i>Глітч-зсув</i>.<br><button class="tool-btn" style="margin-top:6px;border-color:#00f5d4" onclick="aiApplyAutoEdit()">⚡ Зробити це на таймлайні</button>`;
+    return `🔥 <b>Ідея під стиль (${aiCore.style}):</b><br>Візьми 4–5 різких моментів по <b>0.35s</b>. На 1-й постав <i>Білий Flash</i>, далі чергуй <i>Beat Shake</i> і <i>Глітч-зсув</i>.<br><button class="tool-btn" style="margin-top:6px;border-color:#00f5d4" onclick="aiApplyAutoEdit()">⚡ Зробити це на таймлайні</button>`;
   }
-  if (low.includes("привіт") || low.includes("як справи") || low.includes("що робиш")) {
-    return `Привіт, Творцю! 🪐 Готовий монтувати шедевр. На таймлайні зараз <b>${clipsCount}</b> кадрів. Яку ідею хочеш втілити сьогодні?`;
+  if (low.includes("привіт") || low.includes("як справи")) {
+    return `Привіт, Творцю! 🪐 На таймлайні зараз <b>${clipsCount}</b> кадрів. Кидай фото/відео через <b>📎</b> або опиши свою задумку!`;
   }
-  return `Крута думка: <i>«${q}»</i>! 💡 Я зберіг це в пам'ять проєкту. Можемо підібрати під неї темп (наприклад, 0.4s на кадр) або знайти кадри на вкладці <b>🔎 Кадри</b>.`;
+  return `Крута задумка: <i>«${q}»</i>! 💡 Я зберіг це в пам'ять. Хочеш, налаштую темп 0.4s та неонові переходи на таймлайні?<br><button class="tool-btn" style="margin-top:6px;border-color:#00f5d4" onclick="aiApplyAutoEdit()">⚡ Застосувати стиль</button>`;
 }
 document.addEventListener("DOMContentLoaded", () => {
   renderChat();
@@ -57,15 +57,21 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("aiSendBtn").onclick = send;
   document.getElementById("aiUserMsg").onkeydown = (e) => { if (e.key === "Enter") send(); };
 
-  document.getElementById("aiRefVid").onchange = (e) => {
+  document.getElementById("aiMediaInput").onchange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    const v = document.createElement("video");
-    v.src = URL.createObjectURL(file);
-    v.onloadedmetadata = () => {
-      addMsg("user", `📹 Скинув відео-референс (${v.duration.toFixed(1)}s)`);
-      addMsg("ai", `📊 <b>Розібрав відео (${v.duration.toFixed(1)}s):</b><br>• Старт: <i>Zoom In + Flash</i> (0.3s)<br>• Дроп: <i>Beat Shake</i> кожні 0.4s<br><button class="tool-btn" style="margin-top:6px;border-color:#00f5d4" onclick="aiApplyAutoEdit()">⚡ Повторити на моїх кадрах</button>`, "Відео-референс " + v.duration.toFixed(1) + "s");
-    };
+    const url = URL.createObjectURL(file);
+    if (file.type.startsWith("image")) {
+      addMsg("user", `<img src="${url}" style="max-width:160px;border-radius:8px;display:block;margin-bottom:4px">🖼️ Оціни це фото для едіту!`);
+      setTimeout(() => addMsg("ai", `🌌 <b>Аналіз фото (${file.name.slice(0,12)}):</b><br>Крутий кадр! Для нього ідеально підійде <b>Плавний Zoom In (0.6s)</b> або фільтр <b>Неоновий космос</b>. Додай його в Студію!`, "Фото референс: " + file.name), 300);
+    } else {
+      const v = document.createElement("video");
+      v.src = url;
+      v.onloadedmetadata = () => {
+        addMsg("user", `📹 Скинув відео-приклад (${v.duration.toFixed(1)}s)`);
+        addMsg("ai", `📊 <b>Розібрав відео (${v.duration.toFixed(1)}s):</b><br>• Старт: <i>Zoom In + Flash</i> (0.3s)<br>• Дроп: <i>Beat Shake</i> кожні 0.4s<br><button class="tool-btn" style="margin-top:6px;border-color:#00f5d4" onclick="aiApplyAutoEdit()">⚡ Повторити на моїх кадрах</button>`, "Відео-референс " + v.duration.toFixed(1) + "s");
+      };
+    }
   };
 });
 
