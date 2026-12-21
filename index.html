@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Orbina — Neo-Cosmic Editor</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div id="authGate" class="auth-gate">
@@ -33,6 +33,13 @@
     </main>
     <section class="timeline-box">
       <div class="timeline-track" id="timelineTrack"></div>
+      <div class="clip-settings" id="musicBar">
+        <span id="musicName">🎵 Музика: не обрано</span>
+        <div style="display:flex;gap:6px">
+          <label class="tool-btn" style="padding:4px 8px;font-size:11px">🎬 Звук з відео<input type="file" id="extractAudioInput" accept="video/*,audio/*" hidden></label>
+          <button class="tool-btn" style="padding:4px 8px;font-size:11px" onclick="importTikTokAudio()">🎵 TikTok</button>
+        </div>
+      </div>
       <div class="clip-settings" id="clipSettings">Натисни «+ Кадр», щоб почати монтаж 👇</div>
     </section>
   </section>
@@ -43,11 +50,9 @@
 
   <section id="page-ai" class="page hidden">
     <div class="chat-wrap">
-      <div class="chat-top">
-        <label class="tool-btn" style="border-color:#00f5d4">📹 Розібрати відео-приклад<input type="file" id="aiRefVid" accept="video/*" hidden></label>
-      </div>
       <div class="chat-messages" id="aiChatBox"></div>
       <div class="chat-input-row">
+        <label class="tool-btn" style="flex:none;padding:10px 12px;border-color:#00f5d4">📎<input type="file" id="aiMediaInput" accept="image/*,video/*" hidden></label>
         <input type="text" id="aiUserMsg" placeholder="Напиши ідею або спитай AI...">
         <button id="aiSendBtn">➤</button>
       </div>
@@ -65,9 +70,9 @@
     <button class="tool-btn nav-btn" onclick="openPage('search', this)">🔎 Кадри</button>
   </nav>
 
-  <script src="auth.js?v=2"></script>
-  <script src="timeline.js?v=2"></script>
-  <script src="effects.js?v=2"></script>
-  <script src="ai.js?v=2"></script>
+  <script src="auth.js?v=3"></script>
+  <script src="timeline.js?v=3"></script>
+  <script src="effects.js?v=3"></script>
+  <script src="ai.js?v=3"></script>
 </body>
 </html>
